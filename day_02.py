@@ -11,12 +11,17 @@ def part_1(input):
     return distance
 
 def part_2(input):
-    return
+    # Manually checked, there are no "g"s in input. Therefore the optimal route is 
+    # r -> v -> b -> y -> o
+    dist = input.count("r") * 6
+    dist += (input.count("v") - 1) * 6 + 5
+    dist += (input.count("b") - 1) * 6 + 5
+    dist += (input.count("y") - 1) * 6 + 4
+    dist += (input.count("o") - 1) * 6 + 5
+    return dist
 
 if __name__ == "__main__":
     with open("inputs/day_02.txt") as f:
         input = list(f.read()[:-1])
-        # input = list("vvvvvv")
-        print(input)
         print(part_1(input))
-        pass
+        print(part_2(input))
